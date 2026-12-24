@@ -1,0 +1,232 @@
+{
+  "summary": {
+    "invoices": 178,
+    "invoice_value": 3109229.84,
+    "status_counts": {
+      "MATCHED": 71,
+      "MATCHED_TOLERANCE": 34,
+      "EXCEPTION": 73
+    },
+    "status_values": {
+      "MATCHED": 1076696.81,
+      "MATCHED_TOLERANCE": 886002.02,
+      "EXCEPTION": 1146531.01
+    },
+    "match_rate": 0.5899,
+    "auto_approved": 58,
+    "exceptions": 73,
+    "amount_at_risk_caught": 473993.05,
+    "escalated": 15,
+    "exceptions_by_primary_reason": {
+      "PRICE_VARIANCE": {
+        "count": 17,
+        "at_risk": 9823.9
+      },
+      "QTY_OVER_RECEIPT": {
+        "count": 12,
+        "at_risk": 15986.09
+      },
+      "UNMATCHED_LINE": {
+        "count": 12,
+        "at_risk": 2955.7
+      },
+      "MISSING_RECEIPT": {
+        "count": 11,
+        "at_risk": 195749.9
+      },
+      "VENDOR_MISMATCH": {
+        "count": 10,
+        "at_risk": 208267.71
+      },
+      "DUPLICATE_INVOICE": {
+        "count": 6,
+        "at_risk": 40169.09
+      },
+      "TAX_MISMATCH": {
+        "count": 5,
+        "at_risk": 1040.66
+      }
+    },
+    "reason_code_occurrences": {
+      "PRICE_VARIANCE": 17,
+      "UNMATCHED_LINE": 12,
+      "QTY_OVER_RECEIPT": 12,
+      "MISSING_RECEIPT": 11,
+      "VENDOR_MISMATCH": 10,
+      "DUPLICATE_INVOICE": 6,
+      "TAX_MISMATCH": 5
+    },
+    "invoice_lines": 465,
+    "lines_matched_to_po": 439,
+    "mean_desc_score_matched": 0.9669,
+    "routing": [
+      {
+        "route_to": "AP Supervisor (payment hold)",
+        "count": 3,
+        "value": 349.73
+      },
+      {
+        "route_to": "AP Supervisor (payment hold) + Finance Controller",
+        "count": 3,
+        "value": 39819.36
+      },
+      {
+        "route_to": "Auto-approve (scheduled for payment)",
+        "count": 58,
+        "value": 127340.32
+      },
+      {
+        "route_to": "Department Manager",
+        "count": 36,
+        "value": 908126.74
+      },
+      {
+        "route_to": "Finance Controller",
+        "count": 11,
+        "value": 927231.77
+      },
+      {
+        "route_to": "Procurement Buyer",
+        "count": 29,
+        "value": 473281.41
+      },
+      {
+        "route_to": "Receiving / Warehouse",
+        "count": 17,
+        "value": 165497.34
+      },
+      {
+        "route_to": "Receiving / Warehouse + Finance Controller",
+        "count": 6,
+        "value": 202114.8
+      },
+      {
+        "route_to": "Tax Team",
+        "count": 5,
+        "value": 57200.66
+      },
+      {
+        "route_to": "Vendor Master Team",
+        "count": 4,
+        "value": 1183.22
+      },
+      {
+        "route_to": "Vendor Master Team + Finance Controller",
+        "count": 6,
+        "value": 207084.49
+      }
+    ],
+    "roi": {
+      "manual_hours": 35.6,
+      "automated_hours": 11.48,
+      "hours_saved": 24.12,
+      "pct_time_saved": 0.6774,
+      "cost_saved": 844.08,
+      "basis": "estimate from stated assumptions in config/tolerances.yaml, not a measurement"
+    }
+  },
+  "evaluation": {
+    "invoices_scored": 178,
+    "tp": 73,
+    "fp": 0,
+    "fn": 0,
+    "tn": 105,
+    "precision": 1.0,
+    "recall": 1.0,
+    "false_positive_rate": 0.0,
+    "per_type": {
+      "price_variance": {
+        "n": 17,
+        "expected_code": "PRICE_VARIANCE",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "short_ship": {
+        "n": 12,
+        "expected_code": "QTY_OVER_RECEIPT",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "missing_receipt": {
+        "n": 11,
+        "expected_code": "MISSING_RECEIPT",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "wrong_vendor": {
+        "n": 10,
+        "expected_code": "VENDOR_MISMATCH",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "tax_mismatch": {
+        "n": 5,
+        "expected_code": "TAX_MISMATCH",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "unordered_item": {
+        "n": 12,
+        "expected_code": "UNMATCHED_LINE",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      },
+      "duplicate": {
+        "n": 6,
+        "expected_code": "DUPLICATE_INVOICE",
+        "recall": 1.0,
+        "primary_correct": 1.0
+      }
+    }
+  },
+  "tolerance_sweep": [
+    {
+      "max_pct_over": 0.0,
+      "price_flags": 69,
+      "true_price_flags": 17,
+      "false_price_flags": 52
+    },
+    {
+      "max_pct_over": 0.01,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.02,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.03,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.05,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.08,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.1,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    },
+    {
+      "max_pct_over": 0.15,
+      "price_flags": 17,
+      "true_price_flags": 17,
+      "false_price_flags": 0
+    }
+  ]
+}

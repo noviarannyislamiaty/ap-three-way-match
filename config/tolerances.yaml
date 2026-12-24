@@ -1,0 +1,64 @@
+# Tolerance, routing and ROI assumptions for the 3-way match engine.
+# Every value here is a business assumption you can change without touching code.
+
+company: "Ferrovia Components Ltd. (fictional)"
+currency: USD
+
+price:
+  max_pct_over: 0.02        # invoice unit price may exceed PO price by at most 2% ...
+  max_abs_over_line: 50.00  # ... and the line-level overcharge may not exceed $50
+  flag_under_price: false   # under-billing is not an exception by default
+
+quantity:
+  max_pct_over_receipt: 0.0 # invoiced qty must not exceed received qty
+  max_units_over_receipt: 0
+
+tax:
+  max_abs_diff: 0.50        # header tax vs recomputed tax (USD)
+  default_rate: 0.08        # used for lines that do not match any PO line
+
+header:
+  max_total_diff: 0.05      # header total vs sum(lines)+tax
+
+fuzzy:
+  min_description_score: 0.55
+  weights: {description: 0.70, price: 0.15, quantity: 0.15}
+
+duplicates:
+  window_days: 30           # same vendor + same PO + same amount inside this window
+  amount_tolerance: 0.01
+
+routing:
+  auto_approve_max: 10000.00      # clean invoices up to this amount are auto-approved
+  manager_approve_max: 50000.00   # clean invoices up to this amount go to the dept manager
+  above_manager: "Finance Controller"
+  manager: "Department Manager"
+  escalate_at_risk_over: 5000.00  # exceptions with more $ at risk are copied to the controller
+  reason_priority:          # first matching code becomes the primary reason
+    - DUPLICATE_INVOICE
+    - NO_PO
+    - VENDOR_MISMATCH
+    - MISSING_RECEIPT
+    - QTY_OVER_RECEIPT
+    - QTY_OVER_PO
+    - PRICE_VARIANCE
+    - UNMATCHED_LINE
+    - TAX_MISMATCH
+    - TOTAL_MISMATCH
+  queues:
+    DUPLICATE_INVOICE: "AP Supervisor (payment hold)"
+    NO_PO: "AP Supervisor"
+    VENDOR_MISMATCH: "Vendor Master Team"
+    MISSING_RECEIPT: "Receiving / Warehouse"
+    QTY_OVER_RECEIPT: "Receiving / Warehouse"
+    QTY_OVER_PO: "Procurement Buyer"
+    PRICE_VARIANCE: "Procurement Buyer"
+    UNMATCHED_LINE: "Procurement Buyer"
+    TAX_MISMATCH: "Tax Team"
+    TOTAL_MISMATCH: "AP Clerk"
+
+roi_assumptions:            # stated assumptions, NOT measurements
+  manual_minutes_per_invoice: 12.0     # clerk keys and ticks PO, GR and invoice by hand
+  automated_minutes_clean: 1.0         # glance-and-approve for an auto-matched invoice
+  automated_minutes_exception: 8.0     # review of a pre-classified exception
+  loaded_cost_per_hour: 35.00

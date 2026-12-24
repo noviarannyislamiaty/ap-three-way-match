@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+matplotlib
+openpyxl
+pyyaml
+pydantic>=2
+fastapi
+httpx
+uvicorn  # only to serve the API
+pytest
+# optional, untested adapter: anthropic
